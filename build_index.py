@@ -54,7 +54,8 @@ def build_weapon_index(output_path="weapon_index.json"):
     weapons = []
     for hash_id, item in items.items():
         # if item.get("itemType") not in (3, 19) or item.get("redacted"): # Skip anything that isnt a weapon or mod, and skip redacted/hidden items (old)
-        if item.get("itemTypeDisplayName") not in ALLOWED_TYPES or item.get("redacted"): # If result isnt in the allowed types list; skip anything else, and skip redacted/hidden items
+        # If result isnt in the allowed types list or correct itemtype; skip anything else, and skip redacted/hidden items
+        if item.get("itemType") not in (3, 19) or item.get("itemTypeDisplayName") not in ALLOWED_TYPES or item.get("redacted"):
             continue
 
         name = item.get("displayProperties", {}).get("name")
@@ -63,7 +64,8 @@ def build_weapon_index(output_path="weapon_index.json"):
 
         # Figure out season by matching this item's watermark icon against the lookup table
         watermark = item.get("iconWatermark") or item.get("iconWatermarkShelved", "")
-        season = watermark_to_season.get(watermark)
+        # Manually overrides Season 29 items to show S29 instead of S28, otherwise uses the lookup table to find the season number
+        season = 29 if watermark == "/common/destiny2_content/icons/e78fd9419f99464816ac8f628bc3c4af.png" else watermark_to_season.get(watermark)
 
         icon = item.get("displayProperties", {}).get("icon", "")
         is_holofoil = item.get("isHolofoil", False)

@@ -13,6 +13,7 @@ PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
 INDEX_PATH = os.path.join(PLUGIN_DIR, "weapon_index.json")
 ICON_CACHE_DIR = os.path.join(PLUGIN_DIR, "Images", "weapons")
 DEFAULT_ICON = "Images/icon.png"
+MONUMENT_WATERMARK = "/common/destiny2_content/icons/e78fd9419f99464816ac8f628bc3c4af.png" # Monument of Triumph S29 Watermark
 
 # If paths don't exist, create them
 os.makedirs(ICON_CACHE_DIR, exist_ok=True)
