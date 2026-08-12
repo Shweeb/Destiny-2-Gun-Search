@@ -1,0 +1,12 @@
+{
+  "ID": "89409f5b-912e-4ef3-8ee0-73f44a0f94bc",
+  "ActionKeyword": "d2",
+  "Name": "Destiny 2 Gun Search",
+  "Description": "Search Destiny 2 weapons and jump straight to their light.gg page",
+  "Author": "Sir Hen",
+  "Version": "0.0.1",
+  "Language": "python",
+  "Website": "https://github.com/Shweeb/Destiny-2-Gun-Search",
+  "IcoPath": "Images\\icon.png",
+  "ExecuteFileName": "main.py"
+}

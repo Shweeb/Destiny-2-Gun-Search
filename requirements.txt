@@ -1,0 +1,4 @@
+flowlauncher
+rapidfuzz
+requests
+python-dotenv

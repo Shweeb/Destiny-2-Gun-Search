@@ -1,0 +1,7 @@
+.env
+venv/
+lib/
+__pycache__/
+Images/weapons/
+category_list.py
+test.py
