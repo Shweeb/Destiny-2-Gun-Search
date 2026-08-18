@@ -25,6 +25,12 @@ def slugify(name):
     s = re.sub(r"\s+", "-", s.strip())
     return s
 
+# Custom scorer for rapidfuzz that boosts matches where the choice starts with the query
+def prefix_boost_scorer(query, choice, score_cutoff=None, **kwargs):
+    if choice.lower().startswith(query.strip().lower()): # If the choice starts with the query, return a perfect score of 100
+        return 100.0
+    return fuzz.token_sort_ratio(query, choice) # Otherwise, use the default token_sort_ratio scorer
+
 # Gets icon path for weapon
 def get_icon_path(weapon):
     """Return a local file path for this weapon's icon, downloading and
@@ -74,7 +80,7 @@ class Destiny2GunSearch(FlowLauncher):
             }]
 
         names = [w["name"] for w in self.weapons] # Get a list of all weapon names from the loaded weapon index
-        matches = process.extract(query, names, scorer=fuzz.token_sort_ratio, limit=8) # Use rapidfuzz to find the best matches for the search in the list of weapon names, returning the best 8 matches
+        matches = process.extract(query, names, scorer=prefix_boost_scorer, limit=8) # Use rapidfuzz to find the best matches for the search in the list of weapon names, returning the best 8 matches
         # matches = process.extract(query, names, scorer=fuzz.WRatio, limit=8) # Old RapidFuzz search scorer, was unoptimal when searching for "The Forward Path"
 
         # process.extract already returns matches ordered by relevance
