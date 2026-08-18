@@ -74,7 +74,8 @@ class Destiny2GunSearch(FlowLauncher):
             }]
 
         names = [w["name"] for w in self.weapons] # Get a list of all weapon names from the loaded weapon index
-        matches = process.extract(query, names, scorer=fuzz.WRatio, limit=8) # Use rapidfuzz to find the best matches for the search in the list of weapon names, returning the best 8 matches
+        matches = process.extract(query, names, scorer=fuzz.token_sort_ratio, limit=8) # Use rapidfuzz to find the best matches for the search in the list of weapon names, returning the best 8 matches
+        # matches = process.extract(query, names, scorer=fuzz.WRatio, limit=8) # Old RapidFuzz search scorer, was unoptimal when searching for "The Forward Path"
 
         # process.extract already returns matches ordered by relevance
         # (best match first) — preserve that order across weapon names.
@@ -84,7 +85,7 @@ class Destiny2GunSearch(FlowLauncher):
         results = []
         seen = set()
         for name, score, idx in matches: # Sorts search by scoring
-            if score < 60:
+            if score < 45: # Was 60
                 continue
             variants = [w for w in self.weapons if w["name"] == name and w["hash"] not in seen]
             variants.sort(key=lambda w: w.get("season") or -1, reverse=True)
